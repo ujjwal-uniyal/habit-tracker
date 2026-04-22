@@ -71,12 +71,11 @@ export function computeToggle(habit: Habit, today: string = todayISO()): Habit {
     };
   }
 
-  if (last === today) {
-    return habit;
-  }
-
   let nextStreak: number;
-  if (last === null) {
+  if (last === today) {
+    // Re-marking after an un-toggle on the same day: restore the streak.
+    nextStreak = habit.streak + 1;
+  } else if (last === null) {
     nextStreak = 1;
   } else if (daysBetween(today, last) === 1) {
     nextStreak = habit.streak + 1;

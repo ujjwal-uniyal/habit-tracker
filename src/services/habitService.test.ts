@@ -92,17 +92,21 @@ describe("computeToggle", () => {
     expect(next.completed).toBe(false);
   });
 
-  it("is a no-op if habit is not completed yet already marked for today", () => {
-    // Edge case: lastCompletedDate === today but completed === false
-    // (happens right after un-toggle). Hitting Mark done again should NOT
-    // double-count — returns the same reference.
+  it("restores the streak when re-marking after a same-day un-toggle", () => {
+    // lastCompletedDate === today but completed === false happens right
+    // after an un-toggle. Re-marking should symmetrically reverse the
+    // un-toggle — bump the streak back by 1.
     const h = makeHabit({
       completed: false,
       streak: 2,
       lastCompletedDate: today,
     });
     const next = computeToggle(h, today);
-    expect(next).toBe(h);
+    expect(next).toMatchObject({
+      completed: true,
+      streak: 3,
+      lastCompletedDate: today,
+    });
   });
 
   it("does not mutate the input habit", () => {

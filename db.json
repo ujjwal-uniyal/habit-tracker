@@ -3,8 +3,8 @@
     {
       "id": "1",
       "name": "Read 10 pages",
-      "completed": false,
-      "streak": 2,
+      "completed": true,
+      "streak": 3,
       "lastCompletedDate": "2026-04-22"
     },
     {
