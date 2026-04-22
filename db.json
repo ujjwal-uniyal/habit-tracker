@@ -1,0 +1,33 @@
+{
+  "habits": [
+    {
+      "id": "1",
+      "name": "Read 10 pages",
+      "completed": false,
+      "streak": 2,
+      "lastCompletedDate": "2026-04-22"
+    },
+    {
+      "id": "2",
+      "name": "Exercise",
+      "completed": false,
+      "streak": 0,
+      "lastCompletedDate": "2026-04-22"
+    },
+    {
+      "id": "3",
+      "name": "Coding Practice",
+      "completed": false,
+      "streak": 5,
+      "lastCompletedDate": "2026-04-22"
+    },
+    {
+      "name": "Yoga",
+      "completed": true,
+      "streak": 1,
+      "lastCompletedDate": "2026-04-22",
+      "id": "gWlK6TJ771Y"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
